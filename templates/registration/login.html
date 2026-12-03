@@ -1,0 +1,15 @@
+{% extends "store/base.html" %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+    <section class="form-shell">
+        <span class="eyebrow">PC SHOP / ACCOUNT</span>
+        <h1>Вход в аккаунт</h1>
+        <form method="post" class="panel form-fields">
+            {% csrf_token %}{{ form.as_p }}
+            <button class="btn wide">Войти</button>
+            <p class="muted">
+                Нет аккаунта? <a class="textlink" href="{% url 'register' %}">Зарегистрироваться</a>
+            </p>
+        </form>
+    </section>
+{% endblock %}

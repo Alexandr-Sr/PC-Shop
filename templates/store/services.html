@@ -1,0 +1,28 @@
+{% extends "store/base.html" %}
+{% block title %}Сервис{% endblock %}
+{% block content %}
+    <div class="pagehead">
+        <span class="eyebrow">PC SHOP / SERVICE</span>
+        <h1>Сервис и сборка ПК</h1>
+        <p class="muted">Оставь заявку — поможем подобрать комплектующие, собрать или диагностировать компьютер.</p>
+    </div>
+    <div class="two-cols">
+        <div class="service-options">
+            <div class="panel">
+                <span class="eyebrow">01 / BUILD</span>
+                <h2>Сборка ПК</h2>
+                <p class="muted">Подберём конфигурацию под бюджет и задачи, соберём и протестируем.</p>
+            </div>
+            <div class="panel">
+                <span class="eyebrow">02 / DIAGNOSTICS</span>
+                <h2>Диагностика</h2>
+                <p class="muted">Найдём причины неисправности и предложим варианты ремонта.</p>
+            </div>
+        </div>
+        <form method="post" class="panel form-fields">
+            <h2>Оставить заявку</h2>
+            {% csrf_token %}{{ form.as_p }}
+            <button class="btn wide">Отправить заявку →</button>
+        </form>
+    </div>
+{% endblock %}

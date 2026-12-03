@@ -1,0 +1,12 @@
+{% extends "store/base.html" %}
+{% block title %}Подтверждение email{% endblock %}
+{% block content %}
+    <section class="form-shell">
+        <h1>Подтверждение email</h1>
+        <p class="muted">Нажмите кнопку, чтобы подтвердить адрес и активировать аккаунт.</p>
+        <form method="post" class="panel form-fields">
+            {% csrf_token %}
+            <button class="btn" type="submit">Подтвердить email</button>
+        </form>
+    </section>
+{% endblock %}

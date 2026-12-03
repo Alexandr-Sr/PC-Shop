@@ -1,0 +1,37 @@
+{% extends "store/base.html" %}
+{% block title %}Личный кабинет{% endblock %}
+{% block content %}
+    <div class="pagehead">
+        <span class="eyebrow">ACCOUNT / DASHBOARD</span>
+        <h1>Личный кабинет</h1>
+    </div>
+    <div class="two-cols">
+        <section class="panel">
+            <h2>Мой профиль</h2>
+            {% if user.profile.avatar %}<img class="avatar" src="{{ user.profile.avatar.url }}" alt="Аватар">{% endif %}
+            <p class="muted">
+                {{ user.email }}
+                {% if user.profile.email_verified %}✓ подтверждён{% endif %}
+            </p>
+            <form method="post" enctype="multipart/form-data" class="form-fields">
+                {% csrf_token %}{{ form.as_p }}
+                <button class="btn">Сохранить изменения</button>
+            </form>
+        </section>
+        <section class="panel">
+            <h2>История заказов</h2>
+            {% for o in orders %}
+                <div class="order-row">
+                    <strong>Заказ #{{ o.pk }}</strong><span class="muted">{{ o.get_status_display }} · {{ o.created_at|date:'d.m.Y' }}</span><b>{{ o.total|floatformat:0 }} ₸</b><small>
+                        {% for item in o.items.all %}
+                            {{ item.product_name }} × {{ item.quantity }}
+                            {% if not forloop.last %},{% endif %}
+                        {% endfor %}
+                    </small>
+                </div>
+            {% empty %}
+                <p class="muted">Заказов пока нет.</p>
+            {% endfor %}
+        </section>
+    </div>
+{% endblock %}

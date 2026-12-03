@@ -1,0 +1,39 @@
+{% extends "store/base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+    <div class="pagehead">
+        <a class="textlink" href="{% url 'catalog' %}">← Назад в каталог</a>
+    </div>
+    <section class="detail">
+        <div class="detail-visual product-visual">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <span class="visual-icon">✦</span>
+            {% endif %}
+        </div>
+        <div>
+            <span class="eyebrow">{{ product.category.name }}</span>
+            <h1>{{ product.name }}</h1>
+            <p class="muted">{{ product.description }}</p>
+            <div class="price-large">{{ product.price|floatformat:0 }} ₸</div>
+            <p class="muted">На складе: {{ product.stock }} шт.</p>
+            {% if product.stock %}
+                <form action="{% url 'add_cart' product.pk %}"
+                      method="post"
+                      class="actions">
+                    {% csrf_token %}
+                    <input type="number"
+                           name="quantity"
+                           value="1"
+                           min="1"
+                           max="{{ product.stock }}"
+                           style="max-width:95px">
+                    <button class="btn">Добавить в корзину →</button>
+                </form>
+            {% else %}
+                <p>Нет в наличии</p>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "store/base.html" %}
+{% block title %}Оформление{% endblock %}
+{% block content %}
+    <div class="pagehead">
+        <span class="eyebrow">PC SHOP / CHECKOUT</span>
+        <h1>Оформление заказа</h1>
+    </div>
+    <div class="two-cols">
+        <form method="post" class="panel form-fields">
+            {% csrf_token %}{{ form.as_p }}
+            <p class="muted smalltxt">Оплата онлайн не требуется: менеджер свяжется с вами для подтверждения заказа.</p>
+            <button class="btn wide">Подтвердить заказ →</button>
+        </form>
+        <aside class="panel summary">
+            <h2>Состав заказа</h2>
+            {% for item in items %}<p>{{ item.product.name }} × {{ item.qty }}</p>{% endfor %}
+            <hr>
+            <h2>{{ total|floatformat:0 }} ₸</h2>
+        </aside>
+    </div>
+{% endblock %}

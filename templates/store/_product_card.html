@@ -1,0 +1,28 @@
+<article class="product-card">
+    <a href="{% url 'product' p.slug %}">
+        <div class="product-visual">
+            {% if p.image %}
+                <img src="{{ p.image.url }}" alt="{{ p.name }}">
+            {% else %}
+                <span class="visual-icon">✦</span><span class="visual-tag">PC SHOP / GEAR</span>
+            {% endif %}
+        </div>
+    </a>
+    <div class="product-info">
+        <span class="muted smalltxt">{{ p.category.name }}</span><a href="{% url 'product' p.slug %}">
+            <h3>{{ p.name }}</h3>
+        </a>
+        <div class="product-bottom">
+            <strong>{{ p.price|floatformat:0 }} ₸</strong>
+            {% if p.stock %}
+                <form method="post" action="{% url 'add_cart' p.pk %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button class="btn iconbtn" title="В корзину">＋</button>
+                </form>
+            {% else %}
+                <span class="muted">Нет в наличии</span>
+            {% endif %}
+        </div>
+    </div>
+</article>

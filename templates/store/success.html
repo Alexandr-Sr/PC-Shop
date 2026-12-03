@@ -1,0 +1,13 @@
+{% extends "store/base.html" %}
+{% block title %}Заказ принят{% endblock %}
+{% block content %}
+    <section class="success-panel panel">
+        <span class="success-symbol">✓</span>
+        <h1>Заказ #{{ order.pk }} принят!</h1>
+        <p class="muted">Статус: {{ order.get_status_display }}. Мы свяжемся с вами для подтверждения.</p>
+        <p>
+            Сумма: <strong>{{ order.total|floatformat:0 }} ₸</strong>
+        </p>
+        <a class="btn" href="{% url 'profile' %}">Мои заказы</a>
+    </section>
+{% endblock %}

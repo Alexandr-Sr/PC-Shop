@@ -1,0 +1,36 @@
+{% extends "store/base.html" %}
+{% load static %}
+{% block title %}Каталог{% endblock %}
+{% block content %}
+    <div class="pagehead">
+        <span class="eyebrow">PC SHOP / КАТАЛОГ</span>
+        <h1>Каталог техники</h1>
+        <p class="muted">Подбери компоненты для идеальной сборки</p>
+    </div>
+    <form id="catalog-filters" class="filters" method="get" action="{% url 'catalog' %}">
+        <input type="search"
+               aria-label="Поиск товаров"
+               name="q"
+               placeholder="Поиск по товарам..."
+               value="{{ q }}">
+        <select name="category" aria-label="Категория">
+            <option value="">Все категории</option>
+            {% for c in categories %}
+                <option value="{{ c.slug }}"
+                        {% if selected_category == c.slug %}selected{% endif %}>{{ c.name }}</option>
+            {% endfor %}
+        </select>
+        <select name="sort" aria-label="Сортировка">
+            <option value="">Сначала новые</option>
+            <option value="price" {% if sort == 'price' %}selected{% endif %}>Сначала дешевле</option>
+            <option value="-price" {% if sort == '-price' %}selected{% endif %}>Сначала дороже</option>
+            <option value="name" {% if sort == 'name' %}selected{% endif %}>По названию</option>
+        </select>
+        <button class="btn">Найти</button>
+    </form>
+    <p id="catalog-status" class="muted" role="status" aria-live="polite"></p>
+    <div id="catalog-results" aria-busy="false">
+        {% include "store/_catalog_results.html" %}
+    </div>
+    <script src="{% static 'js/catalog.js' %}" defer></script>
+{% endblock %}

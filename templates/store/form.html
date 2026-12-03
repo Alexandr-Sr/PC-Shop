@@ -1,0 +1,12 @@
+{% extends "store/base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+    <section class="form-shell">
+        <span class="eyebrow">PC SHOP / ACCOUNT</span>
+        <h1>{{ heading }}</h1>
+        <form method="post" enctype="multipart/form-data" class="panel form-fields">
+            {% csrf_token %}{{ form.as_p }}
+            <button class="btn wide">{{ button }}</button>
+        </form>
+    </section>
+{% endblock %}

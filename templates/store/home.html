@@ -1,0 +1,61 @@
+{% extends "store/base.html" %}
+{% block content %}
+    <section class="hero">
+        <div class="hero-copy">
+            <span class="eyebrow">НОВЫЙ УРОВЕНЬ ИГРЫ</span>
+            <h1>
+                СОБЕРИ СВОЮ <span class="accent">МОЩЬ.</span>
+            </h1>
+            <p>Видеокарты, процессоры, игровые ноутбуки и периферия. Всё для твоего идеального сетапа.</p>
+            <div class="actions">
+                <a href="{% url 'catalog' %}" class="btn">Смотреть каталог →</a><a href="{% url 'services' %}" class="btn outline">Сборка ПК</a>
+            </div>
+        </div>
+        <div class="hero-art">
+            <div class="glow"></div>
+            <div class="tower">
+                <div class="fans">
+                    ◉
+                    <br>
+                    ◉
+                    <br>
+                    ◉
+                </div>
+                <div class="tower-label">PC / SHOP</div>
+            </div>
+        </div>
+    </section>
+    <div class="features">
+        <div>
+            ⚡ <b>Топовые комплектующие</b><span>Для игр и работы</span>
+        </div>
+        <div>
+            ✧ <b>Сборка под заказ</b><span>Под твои задачи</span>
+        </div>
+        <div>
+            ⌂ <b>По всему Казахстану</b><span>Доставка и самовывоз</span>
+        </div>
+    </div>
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">ВЫБОР ГЕЙМЕРОВ</span>
+            <h2>Популярные товары</h2>
+        </div>
+        <a href="{% url 'catalog' %}" class="textlink">Все товары →</a>
+    </div>
+    <div class="product-grid">
+        {% for p in products %}
+            {% include "store/_product_card.html" %}
+        {% empty %}
+            <p>Добавьте товары через панель администратора.</p>
+        {% endfor %}
+    </div>
+    <section class="service-banner">
+        <div>
+            <span class="eyebrow">PC SHOP SERVICE</span>
+            <h2>Твой ПК — наши заботы.</h2>
+            <p>Профессиональная сборка компьютеров и диагностика техники.</p>
+        </div>
+        <a class="btn" href="{% url 'services' %}">Оставить заявку →</a>
+    </section>
+{% endblock %}

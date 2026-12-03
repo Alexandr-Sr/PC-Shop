@@ -1,0 +1,17 @@
+<p class="muted">Найдено товаров: {{ page.paginator.count }}</p>
+    <div class="product-grid">
+        {% for p in page %}
+            {% include "store/_product_card.html" %}
+        {% empty %}
+            <p>Товары не найдены.</p>
+        {% endfor %}
+    </div>
+    <div class="pagination">
+        {% if page.has_previous %}
+            <a href="?q={{ q|urlencode }}&category={{ selected_category|urlencode }}&sort={{ sort|urlencode }}&page={{ page.previous_page_number }}">← Назад</a>
+        {% endif %}
+        <span>{{ page.number }} / {{ page.paginator.num_pages }}</span>
+        {% if page.has_next %}
+            <a href="?q={{ q|urlencode }}&category={{ selected_category|urlencode }}&sort={{ sort|urlencode }}&page={{ page.next_page_number }}">Вперёд →</a>
+        {% endif %}
+    </div>

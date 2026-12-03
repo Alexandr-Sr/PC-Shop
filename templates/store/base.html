@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>
+            {% block title %}PC SHOP{% endblock %}
+        — игровые технологии</title>
+        <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    </head>
+    <body>
+        <header class="header">
+            <div class="wrap nav">
+                <a class="logo" href="{% url 'home' %}"><span class="mark">⌘</span> PC<span class="accent">SHOP</span></a>
+                <nav>
+                    <a href="{% url 'catalog' %}">Каталог</a><a href="{% url 'services' %}">Услуги</a><a href="{% url 'cart' %}">Корзина <span class="count">{{ cart_count }}</span></a>
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'profile' %}">Кабинет</a>
+                        <form action="{% url 'logout' %}" method="post" class="inline">
+                            {% csrf_token %}
+                            <button class="linkbutton">Выход</button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'login' %}">Войти</a><a class="btn small" href="{% url 'register' %}">Регистрация</a>
+                    {% endif %}
+                </nav>
+            </div>
+        </header>
+        <main class="wrap">
+            {% for message in messages %}<div class="notice {{ message.tags }}">{{ message }}</div>{% endfor %}
+            {% block content %}{% endblock %}
+        </main>
+        <footer>
+            <div class="wrap foot">
+                <span>© PC SHOP • Казахстан • 2026</span><span>Компьютеры. Комплектующие. Сервис.</span>
+            </div>
+        </footer>
+    </body>
+</html>
